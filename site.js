@@ -244,4 +244,19 @@
     var heroTop = document.getElementById('top');
     if (heroTop) spy.observe(heroTop);
   }
+
+  /* Phone section nav: show the edge arrow only while more links sit off to the right,
+     and start scrolled so the current page's link is in view */
+  var subnav = document.querySelector('.subnav');
+  if (subnav) {
+    var updateSubnav = function () {
+      var more = subnav.scrollWidth - subnav.clientWidth - subnav.scrollLeft > 2;
+      subnav.classList.toggle('has-more', more);
+    };
+    var here = subnav.querySelector('[aria-current="page"]');
+    if (here && here.offsetLeft + here.offsetWidth > subnav.clientWidth) subnav.scrollLeft = subnav.scrollWidth;
+    subnav.addEventListener('scroll', updateSubnav, { passive: true });
+    window.addEventListener('resize', updateSubnav);
+    updateSubnav();
+  }
 })();

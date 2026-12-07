@@ -106,6 +106,9 @@ body {
 }
 
 ::selection { background: var(--orange); color: var(--ink); }
+/* On orange backgrounds, orange selection is invisible: use the page grey instead */
+:is(.apply, .thanks, .timeline li.is-next, .hero__turn, .lower-third span, .stamp, .btn--orange, .skip, .cam[aria-selected="true"])::selection,
+:is(.apply, .thanks, .timeline li.is-next, .hero__turn, .lower-third span, .stamp, .btn--orange, .skip, .cam[aria-selected="true"]) ::selection { background: var(--dust); color: var(--ink); }
 
 img { display: block; max-width: 100%; height: auto; }
 
@@ -640,6 +643,14 @@ h3 span { display: block; margin-top: 4px; font-size: 0.95rem; font-weight: 600;
   }
   .subnav::-webkit-scrollbar { display: none; }
   .subnav a { flex: none; padding: 11px 0 10px; font-size: 0.92rem; }
+  /* More links off to the right: a hard-edged arrow tab pinned to the edge (no fade, per the Daylight Rule) */
+  .subnav::after {
+    content: ""; display: none; flex: none; position: sticky; right: calc(-1 * var(--gutter));
+    width: 34px; margin: 0 calc(-1 * var(--gutter)) 0 -34px; pointer-events: none;
+    border-left: 1px solid var(--dust-deep);
+    background: var(--dust) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 14'%3E%3Cpath d='M1 1l6 6-6 6' fill='none' stroke='%23121212' stroke-width='2'/%3E%3C/svg%3E") no-repeat center / 8px 14px;
+  }
+  .subnav.has-more::after { display: block; }
 
   .hero__grid { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
   .hero__copy { display: contents; }
@@ -789,6 +800,11 @@ p, li { text-wrap: pretty; }
 .about-open__grid {
   display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
   gap: clamp(32px, 4vw, 64px); align-items: start;
+}
+/* The two readouts share a row under the copy and the photo, so they line up */
+.about-open__grid > .readout { margin-top: calc(28px - clamp(32px, 4vw, 64px)); }
+@media (max-width: 1080px) {
+  .about-open__grid > .readout { margin-top: 0; }
 }
 .about-open h1 { font-size: clamp(1.8rem, 2.2vw + 0.85rem, 3.2rem); line-height: 1.08; }
 .about-open__lede { margin-top: 20px; max-width: 52ch; font-size: 1.125rem; color: var(--ink-soft); }
